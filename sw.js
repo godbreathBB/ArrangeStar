@@ -1,8 +1,8 @@
 // BASE_VERSION 由人工维护大版本；CACHE 与 build-hash 由 tools/sync_sw.py 按外壳内容自动生成。
 // 请勿手工编辑 CACHE 行——发布时漏改会让已安装客户端一直命中旧缓存。
 const BASE_VERSION = 'v13';
-const CACHE = 'xingyuan-v13-3fba6f14b790';
-// build-hash: 3fba6f14b790
+const CACHE = 'xingyuan-v13-75f8875d82e0';
+// build-hash: 75f8875d82e0
 const SHELL = [
   './', './index.html', './bundle.js', './css/style.css', './css/onboarding.css',
   './js/data.js', './js/onboarding.js',

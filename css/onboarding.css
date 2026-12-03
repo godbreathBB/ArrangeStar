@@ -5,7 +5,7 @@
 :root{
   /* 引导配色全盘对齐主视觉系统（单一事实来源：design-specs/visual-system.md）*/
   --ob-gold:#c9a227;      /* 泥金·主（与原 #d4af37 统一） */
-  --ob-gold-soft:#f2d98a; /* 泥金·亮（标题高光） */
+  --ob-gold-soft:#e8cf7a; /* 泥金·亮（标题高光） */
   --ob-dark:#0b0f20;      /* 玄青（按钮字，替代纯黑） */
   --ob-ink:#e9e2c8;
   --ob-mute:#a9a3bd;
@@ -323,4 +323,68 @@
   .ob-strip span{opacity:1}
   .ob-scroll-paper{width:170px;opacity:1}
   .ob-bookmark,.ob-scroll-lines i{opacity:1}
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   unslop · 引导层视觉重做（2026-12-03）
+   背景由 9 层减到 3 层：夜空底色 / 静态二十八宿 / 静态星点。
+   八卦环为唯一亮点；标题退为素笺；按钮去发光、去胶囊、去位移。
+   删除本区块即可完整回滚。
+   ═══════════════════════════════════════════════════════════ */
+
+/* Visuals：减层 */
+.ob-root{background:linear-gradient(180deg,var(--ob-lift) 0%,var(--ob-deep) 68%,var(--ob-void) 100%)}
+.ob-lightbeam{display:none}
+.ob-mansions{animation:none;opacity:.2}
+.ob-sky-star{width:2px;height:2px;background:rgba(233,226,200,.6);
+  box-shadow:none;animation:none;opacity:.7}
+.bagua-svg{filter:none}
+.ob-slide.active .bg-spin{animation:none}
+.ob-gong:nth-child(5) b{text-shadow:none}
+.ob-scroll-rod{box-shadow:none;background:var(--ob-gold)}
+.ob-strip{background:rgba(201,162,39,.06)}
+@keyframes obGlow{0%{opacity:.3}100%{opacity:1}}
+
+/* Color：标题退为素笺，金只留在主符号与主操作 */
+.ob-title{color:var(--ob-ink);text-shadow:none;letter-spacing:.06em;font-size:1.75rem}
+.ob-desc{max-width:34ch;opacity:1;color:var(--ob-ink)}
+.ob-sky::before{opacity:.8}
+
+/* Details：不再全是胶囊，不再发光 */
+.ob-skip,.ob-next{border-radius:8px;transition:background-color .15s ease,border-color .15s ease}
+.ob-skip{padding:10px 20px;font-size:.875rem}
+.ob-next{padding:12px 28px;font-size:.875rem;font-weight:500;box-shadow:none}
+.ob-next:hover{transform:none}
+.ob-dot{border-radius:50%;transition:background-color .15s ease}
+.ob-dot.ob-dot-on{width:8px;border-radius:50%;background:var(--ob-gold)}
+
+/* Spacing：4px 节奏 */
+.ob-art{width:280px;height:280px;margin-bottom:32px}
+.ob-title{margin-bottom:12px}
+.ob-dots{gap:8px;margin-top:32px}
+.ob-footer{margin-top:32px}
+.ob-jiugong{gap:8px}
+.ob-strip{gap:12px}
+.ob-scroll-lines{gap:12px}
+.ob-slide{padding:8px 4px 0}
+
+/* Motion：只留一次性入场；width 动画改 transform */
+.ob-scroll-paper{width:170px;transform:scaleX(0);transform-origin:left center;opacity:0}
+.ob-slide.active .ob-scroll-paper{animation:obUnrollX .85s cubic-bezier(.22,1,.36,1) .2s forwards}
+@keyframes obUnrollX{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+.ob-sky-star,.ob-mansions,.ob-lightbeam{animation:none}
+@media (prefers-reduced-motion:reduce){.ob-scroll-paper{transform:none;opacity:1}}
+
+/* 同断点回退，避免覆盖层压过窄屏 / 矮屏适配 */
+@media (max-width:520px){
+  .ob-art{width:230px;height:230px;margin-bottom:24px}
+  .ob-title{font-size:1.5rem}
+  .ob-dots{margin-top:24px}
+  .ob-footer{margin-top:24px}
+}
+@media (max-height:640px){
+  .ob-art{width:180px;height:180px;margin-bottom:12px}
+  .ob-dots{margin-top:16px}
+  .ob-footer{margin-top:16px}
 }

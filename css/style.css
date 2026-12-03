@@ -2,7 +2,7 @@
   /* ── 文字（传统色：素笺 / 淡雪青 / 灰丁香） ── */
   --ink:#e9e2c8;--ink2:#cfc9de;--mute:#a9a3bd;
   /* ── 泥金体系（主强调，传统色「泥金」）── */
-  --gold:#c9a227;--gold-hi:#f2d98a;--gold-soft:#d9b542;--gold-dim:#b8a26b;
+  --gold:#c9a227;--gold-hi:#e8cf7a;--gold-soft:#d9b542;--gold-dim:#b8a26b;
   /* ── 夜空底色（石青 / 黛蓝 / 玄青）── */
   --bg-void:#0b0f20;--bg:#141a2e;--bg-deep:#141a2e;--bg-lift:#1c2545;
   /* ── 点睛色（朱砂 / 石绿）── */
@@ -469,3 +469,109 @@ form.birth .go{height:30px;padding:0 16px}
   form.birth label{flex:0 0 auto}
   form.birth input[type=number],form.birth select#g,form.birth .go{height:30px}
 }
+
+
+/* ═══════════════════════════════════════════════════════════
+   unslop · 设计打磨覆盖层（2026-12-03）
+   方向：沉静、精确、带旧籍纸感；世界 = 夜空下的泥金抄本。
+   只收敛执行层；深空泥金品牌、四象星图、4 页引导、术数文案一律保留。
+   本区块为单一追加层，删除本区块即可完整回滚。
+   工序：Spacing → Color → Icons → Type → Details → Motion → Layout
+   ═══════════════════════════════════════════════════════════ */
+
+/* 1 · Spacing：一过性值回到 4px 节奏（既定 6px 格距 / 30px 控件高 / 230px 插画保留） */
+.palace{padding:8px}
+.vt,header button.vt,.vts button{padding:4px 12px}
+.tab{padding:6px 16px}
+.bar button{padding:8px 16px}
+.dailybar{padding:16px 20px}
+.db-main{margin:12px 0 8px}
+.db-x{margin-right:-8px}
+.foot{gap:2px 6px;margin-top:6px}
+.stars{gap:4px}
+.legend{gap:8px;margin-top:8px}
+.dw-stars{gap:6px}
+.chip{padding:2px 8px}
+.qpal{padding:8px 12px}
+.bcard{padding:12px}
+
+/* 2 · Color：金只属于「当前选中 / 主操作 / 命盘垣线 / 中宫」，其余退为三级文字 */
+.db-top,.db-plan,.db-src,.db-qtag,.db-where,.dw-major,.dw-br,.dw-opp,.dw-per b,
+.dw-sec summary,.ss-kind,.ss-hit span,.ss-sec b,.oname,.layerline,.p.ratio a,
+.qbadge.ma,.qtop,.chip-major,.zh-source>summary,.cbtn,.arow button,.db-copy,
+.editlink,.legend .lvl{color:var(--ink2)}
+.dsec h2,.dsec h3,details.readmore>summary,.qdoor{color:var(--ink)}
+.dailybar{border-color:var(--line-ink)}
+.db-tag{background:rgba(233,226,200,.1);color:var(--ink2)}
+.badge.body{background:rgba(233,226,200,.08);color:var(--ink2)}
+.hua.ke{background:rgba(233,226,200,.1);color:var(--ink2)}
+header .vt.lang{border-color:var(--line-ink);color:var(--ink2)}
+header .vt.lang:hover{background:rgba(233,226,200,.1)}
+.palace.hl{border-color:rgba(201,162,39,.55);background:rgba(233,226,200,.04)}
+/* 彩色发光与径向金晕改为表面色阶 + 发丝线 */
+.palace.today,.palace.tri,.palace.opp{box-shadow:inset 0 0 0 1px rgba(201,162,39,.24)}
+.palace.pick{box-shadow:inset 0 0 0 1px rgba(201,162,39,.35);background:rgba(201,162,39,.08)}
+#starsheet{box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.intro-art svg,.bagua-svg{filter:none}
+body::before{animation:none;opacity:.92}
+.intro-card{background:rgba(16,20,42,.94);box-shadow:0 24px 80px rgba(0,0,0,.55)}
+
+/* 3 · Icons：统一一枚 CSS 线箭头，去掉 ▾ ▴ ◈ 三种自造字符 */
+.params summary::after,.params[open] summary::after,
+.dw-sec summary::after,.dw-sec[open] summary::after,
+details.readmore>summary::after,details.readmore[open]>summary::after{
+  content:"";float:none;display:inline-block;width:6px;height:6px;font-size:0;
+  border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+  opacity:.55;margin-left:8px;transform:rotate(45deg)
+}
+.params[open] summary::after,.dw-sec[open] summary::after,
+details.readmore[open]>summary::after{transform:rotate(-135deg)}
+.zh-source>summary::before{display:none}
+
+/* 5 · Type：两档字重；字距回正；层级靠字号与颜色 */
+header h1,.vt.on,header .tabs button.on,header button.vt.on,.vts button.on,.tab.on,
+.bar button,.editlink.save,.cname,.db-tag,.db-main,.corr button,.dw-name,
+.dw-sec summary,.ss-name,.ss-copy,.qdoor,.qcenter .qjuname,.intro-next{font-weight:500}
+header h1{letter-spacing:.12em}
+.cname{letter-spacing:.12em;text-indent:.12em;font-size:1.25rem}
+.db-main{letter-spacing:.01em}
+@media (max-width:760px){.cname{letter-spacing:.12em;font-size:1.125rem}}
+
+/* 7 · Details：半径按尺寸分级；胶囊只留给页签与层切换 */
+.grid,.dailybar,.bazi,.dsec,.intro-card{border-radius:12px}
+.palace,.center,.qpal,.bcard,.dchip,.chip,.dw-x,.cbtn,.arow button,.db-copy,
+.db-x,.bar input,.bar select,.corr-text,.corr button,.ss-copy,.ss-hit,
+.dw-opp,.zh-source,.notepanel{border-radius:8px}
+#drawer,#starsheet{border-radius:16px}
+.qbadge,.badge,.hua,.db-tag,.db-qtag,.ss-kind,.dw-br{border-radius:4px}
+
+/* 9 · Motion：无意义循环停掉；过渡只用具名属性 */
+.intro-art .spin,.intro-art .spin-rev,.intro-art .spin-slow,
+.intro-art .float,.intro-art .twinkle,.intro-art .twinkle.d1{animation:none}
+.intro-dot{transition:background-color .15s ease}
+.intro-next:hover,.ob-next:hover{transform:none}
+
+/* 6 · Layout：≥1080px 改为真实双栏 App 比例（纯 CSS，不动 DOM） */
+@media (min-width:1080px){
+  .wrap{max-width:1360px;padding:24px 32px 80px;display:grid;
+    grid-template-columns:280px minmax(0,1fr);
+    grid-template-rows:min-content min-content 1fr;
+    column-gap:32px;row-gap:24px;align-items:start}
+  .layerbar{grid-column:1;grid-row:1;margin:0;flex-direction:column;align-items:flex-start;gap:12px}
+  .layerbar .vts{flex-wrap:wrap}
+  form.birth{grid-column:1;grid-row:2;margin:0;display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  form.birth label{flex:none;min-width:0}
+  form.birth input#y,form.birth input#mo,form.birth input#d,form.birth input#hh,
+  form.birth input#mi,form.birth input#lon,form.birth select#g{width:100%}
+  form.birth .go{grid-column:1/-1}
+  /* 右栏纵向单列；命盘保持横向比例，避免格子被压成竖长条 */
+  #out{grid-column:2;grid-row:1/span 3;display:block}
+  #out>.grid{max-width:880px}
+  .grid{grid-template-rows:repeat(4,minmax(96px,auto))}
+  .dsec p,.dw-sec p,.ss-note{max-width:62ch}
+}
+
+/* 实拍回归发现：手机端月/日/时/分输入框内容区仅 13px，两位数字被裁。
+   收紧内边距而不放大控件，保持用户既定的 30px 控件高度与外宽不变。 */
+form.birth input[type=number]{padding:3px 4px}
